@@ -56,10 +56,10 @@ onMounted(carregar)
 </script>
 
 <template>
-  <div class="flex items-end justify-between">
+  <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       <p class="text-[11px] font-semibold tracking-wider text-blue-600">CADASTROS</p>
-      <h1 class="mt-1 text-4xl font-bold">Planos</h1>
+      <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Planos</h1>
       <p class="mt-1.5 text-sm text-slate-500">Planos disponíveis para as óticas.</p>
     </div>
     <button class="btn-primario" @click="abrir()">
@@ -68,8 +68,8 @@ onMounted(carregar)
     </button>
   </div>
 
-  <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-    <table class="tabela w-full">
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+    <table class="tabela w-full whitespace-nowrap">
       <thead>
         <tr>
           <th>Nome</th>
