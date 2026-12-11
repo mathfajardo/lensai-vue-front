@@ -1,18 +1,28 @@
 <script setup lang="ts">
-const indicadores = [
-  { titulo: 'Indicador 1', icon: 'description' },
+import { computed, onMounted, ref } from 'vue'
+import api from '../../services/api'
+
+const totalClientes = ref<number | null>(null)
+
+const indicadores = computed(() => [
+  { titulo: 'Total de clientes', icon: 'description', valor: totalClientes.value, legenda: 'Empresas cadastradas' },
   { titulo: 'Indicador 2', icon: 'store' },
   { titulo: 'Indicador 3', icon: 'lens_blur' },
   { titulo: 'Indicador 4', icon: 'inventory_2' },
-]
+])
+
+onMounted(async () => {
+  const { data } = await api.get('/dashboard/total-clientes')
+  totalClientes.value = data.data.total
+})
 </script>
 
 <template>
-  <div class="flex items-end justify-between">
+  <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       <p class="text-[11px] font-semibold tracking-wider text-blue-600">DASHBOARD</p>
       <div class="mt-1 flex items-center gap-3">
-        <h1 class="text-4xl font-bold">Visão geral</h1>
+        <h1 class="text-3xl font-bold sm:text-4xl">Visão geral</h1>
         <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">Em breve</span>
       </div>
       <p class="mt-1.5 text-sm text-slate-500">Modelo para organizar indicadores e acompanhar dados.</p>
@@ -32,8 +42,8 @@ const indicadores = [
           <span class="material-symbols-outlined !text-lg">{{ indicador.icon }}</span>
         </div>
       </div>
-      <p class="mt-2 text-3xl font-bold">—</p>
-      <p class="mt-0.5 text-xs text-slate-500">Sem dados</p>
+      <p class="mt-2 text-3xl font-bold">{{ indicador.valor ?? '—' }}</p>
+      <p class="mt-0.5 text-xs text-slate-500">{{ indicador.legenda ?? 'Sem dados' }}</p>
     </div>
   </div>
 

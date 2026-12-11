@@ -3,7 +3,7 @@ import { fechar, toasts } from '../toast'
 </script>
 
 <template>
-  <div class="fixed top-4 right-4 z-60 flex w-80 flex-col gap-2">
+  <div class="fixed top-4 right-4 left-4 z-60 flex flex-col gap-2 sm:left-auto sm:w-80">
     <TransitionGroup
       enter-from-class="translate-x-4 opacity-0"
       leave-to-class="translate-x-4 opacity-0"
