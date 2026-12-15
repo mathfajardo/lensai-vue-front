@@ -1,0 +1,28 @@
+name: Deploy VPS
+
+on:
+    push:
+        branches:
+            - master
+
+concurrency:
+    group: deploy-master
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy via SSH
+              uses: appleboy/ssh-action@v1
+              with:
+                  host: ${{ secrets.VPS_HOST }}
+                  port: ${{ secrets.VPS_PORT }}
+                  username: ${{ secrets.VPS_USER }}
+                  key: ${{ secrets.VPS_SSH_KEY }}
+                  passphrase: ${{ secrets.VPS_PASSPHRASE }}
+                  script: |
+                      set -e
+                      cd /opt/lensai/front
+                      git pull --ff-only origin master
+                      docker compose up -d --build
