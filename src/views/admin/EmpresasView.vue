@@ -30,11 +30,16 @@ const formVazio = () => ({
 const form = ref(formVazio())
 const erros = ref<Record<string, string[]>>({})
 const salvando = ref(false)
+const carregando = ref(true)
 
 async function carregar() {
-  const [resEmpresas, resPlanos] = await Promise.all([api.get('/empresas'), api.get('/planos')])
-  empresas.value = resEmpresas.data.data
-  planos.value = resPlanos.data.data
+  try {
+    const [resEmpresas, resPlanos] = await Promise.all([api.get('/empresas'), api.get('/planos')])
+    empresas.value = resEmpresas.data.data
+    planos.value = resPlanos.data.data
+  } finally {
+    carregando.value = false
+  }
 }
 
 function abrir(empresa?: Empresa) {
@@ -150,7 +155,7 @@ onMounted(carregar)
           </td>
         </tr>
         <tr v-if="!empresas.length">
-          <td colspan="9" class="py-10 text-center text-slate-500">Nenhuma empresa cadastrada.</td>
+          <td colspan="9" class="py-10 text-center text-slate-500">{{ carregando ? 'Carregando...' : 'Nenhuma empresa cadastrada.' }}</td>
         </tr>
       </tbody>
     </table>
