@@ -53,7 +53,7 @@ async function entrar() {
         </p>
         <h1 class="mt-3 text-5xl leading-tight font-bold">Uma visão mais clara para sua ótica.</h1>
         <p class="mt-3 text-blue-100/80">
-          Demonstrações de lentes no tablet e gestão de ordens de serviço no painel web.
+          Demonstre lentes no tablet e controle suas ordens de serviço em um só lugar.
         </p>
       </div>
     </section>
