@@ -1,0 +1,16 @@
+services:
+
+    front:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+            args:
+                VITE_API_URL: ${VITE_API_URL}
+        container_name: lensai_front
+        restart: unless-stopped
+        networks:
+            - lensai
+
+networks:
+    lensai:
+        external: true
