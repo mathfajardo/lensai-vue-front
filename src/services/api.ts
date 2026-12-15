@@ -4,7 +4,7 @@ import router from '../router'
 import { erro } from '../toast'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
   headers: { Accept: 'application/json' },
 })
 
