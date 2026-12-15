@@ -15,10 +15,15 @@ const mascaraValor = { number: { locale: 'pt-BR', fraction: 2, unsigned: true } 
 const form = ref({ nome: '', valor: '', limite_usuarios: 1, ativo: true })
 const erros = ref<Record<string, string[]>>({})
 const salvando = ref(false)
+const carregando = ref(true)
 
 async function carregar() {
-  const { data } = await api.get('/planos')
-  planos.value = data.data
+  try {
+    const { data } = await api.get('/planos')
+    planos.value = data.data
+  } finally {
+    carregando.value = false
+  }
 }
 
 function abrir(plano?: Plano) {
@@ -111,7 +116,7 @@ onMounted(carregar)
           </td>
         </tr>
         <tr v-if="!planos.length">
-          <td colspan="5" class="py-10 text-center text-slate-500">Nenhum plano cadastrado.</td>
+          <td colspan="5" class="py-10 text-center text-slate-500">{{ carregando ? 'Carregando...' : 'Nenhum plano cadastrado.' }}</td>
         </tr>
       </tbody>
     </table>

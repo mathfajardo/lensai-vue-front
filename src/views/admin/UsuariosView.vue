@@ -21,11 +21,16 @@ const formVazio = () => ({
 const form = ref(formVazio())
 const erros = ref<Record<string, string[]>>({})
 const salvando = ref(false)
+const carregando = ref(true)
 
 async function carregar() {
-  const [resUsuarios, resEmpresas] = await Promise.all([api.get('/users'), api.get('/empresas')])
-  usuarios.value = resUsuarios.data.data
-  empresas.value = resEmpresas.data.data
+  try {
+    const [resUsuarios, resEmpresas] = await Promise.all([api.get('/users'), api.get('/empresas')])
+    usuarios.value = resUsuarios.data.data
+    empresas.value = resEmpresas.data.data
+  } finally {
+    carregando.value = false
+  }
 }
 
 function abrir(usuario?: Usuario) {
@@ -122,7 +127,7 @@ onMounted(carregar)
           </td>
         </tr>
         <tr v-if="!usuarios.length">
-          <td colspan="6" class="py-10 text-center text-slate-500">Nenhum usuário cadastrado.</td>
+          <td colspan="6" class="py-10 text-center text-slate-500">{{ carregando ? 'Carregando...' : 'Nenhum usuário cadastrado.' }}</td>
         </tr>
       </tbody>
     </table>
