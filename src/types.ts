@@ -14,6 +14,14 @@ export interface Empresa {
   nome: string
   data_vencimento: string
   ativo: boolean | number
+  cep: string
+  estado: string
+  cidade: string
+  bairro: string
+  rua: string
+  numero: number
+  email: string
+  razao_social: string
 }
 
 export interface Usuario {
