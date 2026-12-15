@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { Mask } from 'maska'
+import { vMaska } from 'maska/vue'
 import api from '../../services/api'
 import BaseModal from '../../components/BaseModal.vue'
 import { sucesso } from '../../toast'
@@ -9,7 +11,8 @@ import type { Plano } from '../../types'
 const planos = ref<Plano[]>([])
 const modalAberto = ref(false)
 const editandoId = ref<number | null>(null)
-const form = ref({ nome: '', valor: 0, limite_usuarios: 1, ativo: true })
+const mascaraValor = { number: { locale: 'pt-BR', fraction: 2, unsigned: true } }
+const form = ref({ nome: '', valor: '', limite_usuarios: 1, ativo: true })
 const erros = ref<Record<string, string[]>>({})
 const salvando = ref(false)
 
@@ -21,8 +24,13 @@ async function carregar() {
 function abrir(plano?: Plano) {
   editandoId.value = plano?.id ?? null
   form.value = plano
-    ? { nome: plano.nome, valor: Number(plano.valor), limite_usuarios: plano.limite_usuarios, ativo: Boolean(plano.ativo) }
-    : { nome: '', valor: 0, limite_usuarios: 1, ativo: true }
+    ? {
+        nome: plano.nome,
+        valor: Number(plano.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+        limite_usuarios: plano.limite_usuarios,
+        ativo: Boolean(plano.ativo),
+      }
+    : { nome: '', valor: '', limite_usuarios: 1, ativo: true }
   erros.value = {}
   modalAberto.value = true
 }
@@ -30,9 +38,10 @@ function abrir(plano?: Plano) {
 async function salvar() {
   salvando.value = true
   try {
+    const payload = { ...form.value, valor: new Mask(mascaraValor).unmasked(form.value.valor) }
     const { data } = editandoId.value
-      ? await api.put(`/planos/${editandoId.value}`, form.value)
-      : await api.post('/planos', form.value)
+      ? await api.put(`/planos/${editandoId.value}`, payload)
+      : await api.post('/planos', payload)
     sucesso(data.message)
     modalAberto.value = false
     await carregar()
@@ -118,7 +127,7 @@ onMounted(carregar)
       <div class="grid grid-cols-2 gap-4">
         <div>
           <label class="rotulo">Valor (R$)</label>
-          <input v-model.number="form.valor" type="number" step="0.01" min="0" class="campo" />
+          <input v-model="form.valor" v-maska="mascaraValor" inputmode="decimal" class="campo" />
           <p v-if="erros.valor" class="erro-campo">{{ erros.valor[0] }}</p>
         </div>
         <div>
